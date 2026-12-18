@@ -1,0 +1,127 @@
+
+<!doctype html>
+<html>
+
+<head>
+    <title>All Users</title>
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>👥 Registered Users</h1>
+
+        <button onclick="goHome()" style="width: auto; margin-bottom: 20px">
+            🏠 Home
+        </button>
+
+        <div id="usersContainer" class="card-grid"></div>
+
+    </div>
+
+    <script>
+
+        // Load All Users
+        async function loadUsers() {
+
+            const res = await fetch("/api/users");
+            const users = await res.json();
+
+            const container = document.getElementById("usersContainer");
+
+            container.innerHTML = "";
+
+            users.forEach(user => {
+
+                container.innerHTML += `
+                    <div class="user-card">
+
+                        <h3>${escapeHtml(user.name)}</h3>
+
+                        <p>📧 ${escapeHtml(user.email)}</p>
+
+                        <p>🎂 Age: ${user.age}</p>
+
+                        <p><small>🆔 ${escapeHtml(user._id)}</small></p>
+
+                        <div class="flex-buttons">
+
+                            <button onclick="editUser('${user._id}')">
+                                ✏ Edit
+                            </button>
+
+                            <button class="btn-danger" onclick="deleteUser('${user._id}')">
+                                🗑 Delete
+                            </button>
+
+                        </div>
+
+                    </div>
+                `;
+
+            });
+
+        }
+
+
+        // Escape HTML
+        function escapeHtml(str) {
+
+            return String(str).replace(/[&<>"']/g, function (m) {
+
+                const escape = {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#039;'
+                };
+
+                return escape[m];
+
+            });
+
+        }
+
+
+        // Delete User
+        async function deleteUser(id) {
+
+            if (confirm("Delete this user permanently?")) {
+
+                const res = await fetch(`/delete/${id}`, {
+                    method: "DELETE"
+                });
+
+                alert(await res.text());
+
+                loadUsers();
+
+            }
+
+        }
+
+
+        // Edit User
+        function editUser(id) {
+
+            window.location.href = `/updateUser.html?id=${id}`;
+
+        }
+
+        // Go Home
+        function goHome() {
+
+            window.location.href = "/";
+
+        }
+
+        // Call Function
+        loadUsers();
+
+    </script>
+
+</body>
+
+</html>

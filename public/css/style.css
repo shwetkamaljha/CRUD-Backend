@@ -1,0 +1,104 @@
+/* public/css/style.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family:
+    "Segoe UI",
+    system-ui,
+    "Inter",
+    -apple-system,
+    sans-serif;
+}
+body {
+  background: linear-gradient(145deg, #e9f0f5 0%, #d9e4ec 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+.container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(2px);
+  border-radius: 2rem;
+  padding: 2rem;
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.25);
+}
+h1 {
+  font-size: 2.2rem;
+  background: linear-gradient(135deg, #1e4b6e, #0f2f44);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 1rem;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+.user-card {
+  background: white;
+  border-radius: 1.2rem;
+  padding: 1.4rem;
+  transition: all 0.25s ease;
+  border: 1px solid #cbdde9;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.05);
+}
+.user-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.15);
+  border-color: #5f9dc9;
+}
+input,
+button {
+  padding: 0.7rem 1rem;
+  border-radius: 60px;
+  border: 1px solid #b9d0e0;
+  font-size: 0.95rem;
+  transition: 0.2s;
+  margin: 0.4rem 0;
+  width: 100%;
+}
+button {
+  background: #1f6e8c;
+  color: white;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+}
+button:hover {
+  background: #0e5a77;
+  transform: scale(0.98);
+}
+.btn-danger {
+  background: #bc3f2e;
+}
+.btn-danger:hover {
+  background: #942f20;
+}
+.btn-secondary {
+  background: #2c6e5c;
+}
+.flex-buttons {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+}
+input:focus {
+  outline: none;
+  border-color: #1f6e8c;
+  box-shadow: 0 0 0 3px rgba(31, 110, 140, 0.2);
+}
+.alert-message {
+  background: #eafaf1;
+  border-radius: 2rem;
+  padding: 0.6rem 1.2rem;
+  color: #206f4c;
+}

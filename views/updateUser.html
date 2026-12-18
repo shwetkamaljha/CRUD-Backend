@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update User</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>✏ Update User Details</h1>
+
+        <input
+            type="text"
+            id="userId"
+            placeholder="User ID"
+            readonly
+            style="background: #eef2f5;"
+        >
+
+        <input
+            type="text"
+            id="name"
+            placeholder="New Name"
+        >
+
+        <input
+            type="email"
+            id="email"
+            placeholder="New Email"
+        >
+
+        <input
+            type="number"
+            id="age"
+            placeholder="New Age"
+        >
+
+        <button onclick="performUpdate()">
+            Update Now
+        </button>
+
+        <button
+            onclick="window.location.href='/view-users'"
+            class="btn-secondary"
+            style="margin-top: 10px;"
+        >
+            ← Back to Users
+        </button>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const userIdFromQuery = urlParams.get('id');
+
+        if (userIdFromQuery) {
+            document.getElementById("userId").value = userIdFromQuery;
+        }
+
+        async function performUpdate() {
+            const id = document.getElementById("userId").value;
+
+            if (!id) {
+                return alert("User ID missing");
+            }
+
+            const data = {
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                age: document.getElementById("age").value
+            };
+
+            if (!data.name && !data.email && !data.age) {
+                return alert("Provide at least one field to update");
+            }
+
+            const res = await fetch(`/update/${id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            const msg = await res.text();
+
+            alert(msg);
+
+            if (res.ok) {
+                window.location.href = "/view-users";
+            }
+        }
+    </script>
+</body>
+</html>

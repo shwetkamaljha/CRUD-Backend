@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User CRUD | Home</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>✨ User Management System</h1>
+      <div style="background: #f0f9ff; padding: 1.5rem; border-radius: 1.5rem">
+        <h3>➕ Create New User</h3>
+        <input type="text" id="name" placeholder="Full Name" />
+        <input type="email" id="email" placeholder="Email Address" />
+        <input type="number" id="age" placeholder="Age" />
+        <button onclick="createUser()">Submit User</button>
+        <div class="flex-buttons" style="margin-top: 1rem">
+          <button onclick="viewUsers()" class="btn-secondary">
+            📋 View All Users
+          </button>
+          <button onclick="openUpdatePage()">✏ Update User</button>
+          <button onclick="deleteUserPrompt()" class="btn-danger">
+            🗑 Delete User
+          </button>
+        </div>
+      </div>
+    </div>
+    <script>
+      async function createUser() {
+        const data = {
+          name: document.getElementById("name").value,
+          email: document.getElementById("email").value,
+          age: document.getElementById("age").value,
+        };
+        if (!data.name || !data.email || !data.age)
+          return alert("All fields required");
+        const res = await fetch("/create", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        const msg = await res.text();
+        alert(msg);
+        if (res.ok) {
+          document.getElementById("name").value = "";
+          document.getElementById("email").value = "";
+          document.getElementById("age").value = "";
+        }
+      }
+        function viewUsers() {
+          window.location.href = "/view-users";
+        }
+        function openUpdatePage() {
+          window.location.href = "/updateUser.html";
+        }
+        async function deleteUserPrompt() {
+          const id = prompt("Enter User ID to delete:");
+          if (!id) return;
+          const res = await fetch(`/delete/${id}`, { method: "DELETE" });
+          alert(await res.text());
+        }
+      
+    </script>
+  </body>
+</html>
